@@ -1,0 +1,224 @@
+:root {
+  --paper: #f3ecdf;
+  --ink: #221c16;
+  --muted: #6d6256;
+  --panel: #fffdf8;
+  --line: #e4d7c4;
+  --green: #1c6b45;
+  --green-deep: #123828;
+  --cream: #f7f1e6;
+  --amber: #9a5b09;
+  --amber-bg: #fff4df;
+  --red: #9d2c2c;
+  --red-bg: #fdecec;
+  --blue: #1e4f86;
+  --blue-bg: #e8f1fb;
+  --shadow: 0 12px 30px rgba(48, 32, 14, 0.06);
+  font-family: "Segoe UI", "Avenir Next", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; color: inherit; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 18px;
+  background: var(--green-deep);
+  color: #f6f1e7;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; }
+.eyebrow { margin: 0; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f2d48a;
+  color: var(--green-deep);
+}
+.rule { margin: 0; flex: 1; color: #d9e7df; }
+.health { margin: 0; font-size: 0.85rem; }
+.health.ok { color: #b7ebc9; }
+.health.bad { color: #ffc9c9; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 340px;
+  gap: 14px;
+  height: calc(100vh - 72px);
+  padding: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.sidebar h2, .chat h2, .queue h2 {
+  margin: 16px 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+select, input[type="text"] {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.prompts { display: flex; flex-direction: column; gap: 8px; }
+
+.prompts button, .row-actions button, .ghost, .decide, #send {
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.prompts button {
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.prompts button:hover, .row-actions button:hover, .ghost:hover { border-color: var(--green); }
+
+.table-wrap { overflow: auto; max-height: 280px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th, td { padding: 7px 4px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 0.75rem; }
+.order-id { font-variant-numeric: tabular-nums; font-weight: 650; }
+.note { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 0.75rem;
+}
+.pill.delivered { background: #e5f6ec; color: var(--green); }
+.pill.shipped, .pill.pending { background: var(--amber-bg); color: var(--amber); }
+.pill.approved { background: #e5f6ec; color: var(--green); }
+.pill.rejected, .pill.cancelled { background: var(--red-bg); color: var(--red); }
+
+.row-actions { display: flex; gap: 4px; }
+.row-actions button, .ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+.policy { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; font-size: 0.9rem; }
+.policy dt { color: var(--muted); }
+.policy dd { margin: 0; text-align: right; }
+.seed { color: var(--muted); font-size: 0.75rem; }
+
+.chat, .queue { display: flex; flex-direction: column; overflow: hidden; }
+.chat-head, .queue .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.chat-head h2, .queue h2 { margin: 0; }
+.session, .count { margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; }
+
+.error {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.thread {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  line-height: 1.45;
+}
+.bubble.user { align-self: flex-end; background: var(--green); color: white; border-bottom-right-radius: 4px; }
+.bubble.assistant { align-self: flex-start; background: var(--cream); border-bottom-left-radius: 4px; }
+.bubble.system {
+  align-self: center;
+  max-width: 95%;
+  background: var(--amber-bg);
+  color: #6a3e06;
+  text-align: center;
+}
+.who { display: block; font-size: 0.72rem; opacity: 0.7; margin-bottom: 4px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.badge {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+}
+.badge.lookup_order { background: #eeeae4; }
+.badge.track_delivery { background: var(--blue-bg); color: var(--blue); }
+.badge.approve { background: var(--amber-bg); color: var(--amber); }
+.badge.request_refund { background: #e5f6ec; color: var(--green); }
+.badge.handoff_to_human { background: var(--red-bg); color: var(--red); }
+.empty { color: var(--muted); text-align: center; margin-top: 24px; }
+
+.composer { display: flex; gap: 8px; padding-top: 8px; }
+#send, .decide.approve {
+  background: var(--green);
+  color: white;
+  padding: 10px 16px;
+}
+.decide.reject { background: white; color: var(--red); border: 1px solid #efc4c4; padding: 8px 12px; }
+.decide:disabled, #send:disabled, .prompts button:disabled { opacity: 0.55; cursor: wait; }
+
+.card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.card.approved { border-left-color: var(--green); }
+.card.rejected { border-left-color: var(--red); opacity: 0.85; }
+.card h3 { margin: 0 0 4px; font-size: 1rem; }
+.meta, .reason { margin: 4px 0; color: var(--muted); font-size: 0.85rem; }
+.reason { color: var(--ink); }
+.card .actions { display: flex; gap: 8px; margin-top: 8px; }
+.mine { box-shadow: inset 0 0 0 1px var(--green); }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; height: auto; }
+  .chat, .queue { min-height: 70vh; }
+}

@@ -3,3 +3,6 @@ data/policy.json
 __pycache__/
 .pytest_cache/
 .env
+webapp/backend/*.db
+webapp/backend/*.db-wal
+webapp/backend/*.db-shm
